@@ -8,6 +8,7 @@ export default function NewCaseForm(){
  return <form onSubmit={submit} className="card">{error&&<div className="error" style={{marginBottom:12}}>{error}</div>}<div className="formGrid">
   <div className="field"><label>Ausführende Firma *</label><select name="company_id" required defaultValue=""><option value="" disabled>Firma auswählen</option>{companies.map(c=><option key={c.id} value={c.id}>{c.name}</option>)}</select></div>
   <div className="field"><label>Vorgangs-/Projektnummer</label><input name="case_number" placeholder="leer lassen = automatische Projektnummer"/><small>Die Nummer wird getrennt je Firma und Jahr fortlaufend vergeben.</small></div>
+  <div className="field"><label>Schadensart *</label><select name="damage_type" required defaultValue="wasserschaden"><option value="wasserschaden">Wasserschaden</option><option value="brandschaden">Brandschaden</option><option value="sturmschaden">Sturmschaden</option><option value="schimmelschaden">Schimmelschaden</option><option value="sonstiger_gebaeudeschaden">Sonstiger Gebäudeschaden</option></select></div>
   <div className="field full"><label>Bezeichnung des Schadens *</label><input name="title" required placeholder="z. B. Wasserschaden Badezimmer – Müller"/></div>
 
   <div className="field full"><h3 style={{margin:"8px 0 0"}}>Auftraggeber / Kunde</h3><p className="muted small" style={{margin:"4px 0 0"}}>Diese Anschrift kann vom Schadensort abweichen und wird im Schadensbericht als Auftraggeber ausgegeben.</p></div>
